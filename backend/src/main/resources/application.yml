@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: ocr-backend
+
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/ocr
+    username: ocr
+    password: ocr
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    url: jdbc:postgresql://localhost:5432/ocr
+    user: ocr
+    password: ocr
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+
